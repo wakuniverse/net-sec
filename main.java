@@ -83,6 +83,83 @@ public class ROT13Cipher {
     }
 }
 //ended.
+//JAVARAILFENCECIPHER
+public class RailFenceCipher { 
+    // Encrypt text using the Rail Fence Cipher 
+    public static String encrypt(String text, int key) { 
+        char[][] rail = new char[key][text.length()]; 
+        boolean down = false; 
+        int row = 0, col = 0; 
+        for (int i = 0; i < text.length(); i++) { 
+            if (row == 0 || row == key - 1) { 
+                down = !down;  
+            } 
+            rail[row][col++] = text.charAt(i);
+            row += down ? 1 : -1; 
+        } 
+        StringBuilder result = new StringBuilder(); 
+        for (int i = 0; i < key; i++) { 
+            for (int j = 0; j < text.length(); j++) { 
+                if (rail[i][j] != 0) { 
+                    result.append(rail[i][j]); 
+                } 
+            } 
+        } 
+        return result.toString(); 
+    } 
+    public static void main(String[] args) { 
+        String text = "HelloWorld"; 
+        int key = 3; 
+        String encryptedText = encrypt(text, key); 
+        System.out.println("Encrypted Text: " + encryptedText); 
+    } 
+}
+//.ended
+//JAVAVIGENERECIPHER
+public class VigenereCipher { 
+    public static String encrypt(String text, String key) { 
+        StringBuilder result = new StringBuilder(); 
+        key = key.toLowerCase(); 
+ 
+        for (int i = 0, j = 0; i < text.length(); i++) { 
+            char ch = text.charAt(i); 
+            if (Character.isLetter(ch)) { 
+                char base = Character.isUpperCase(ch) ? 'A' : 'a'; 
+                ch = (char) ((ch - base + (key.charAt(j % key.length()) - 'a')) % 26 + base); 
+                j++;
+            } 
+            result.append(ch); 
+        } 
+        return result.toString(); 
+    } 
+    public static String decrypt(String text, String key) { 
+        StringBuilder result = new StringBuilder(); 
+        key = key.toLowerCase(); 
+ 
+        for (int i = 0, j = 0; i < text.length(); i++) { 
+            char ch = text.charAt(i); 
+            if (Character.isLetter(ch)) { 
+                char base = Character.isUpperCase(ch) ? 'A' : 'a'; 
+                ch = (char) ((ch - base - (key.charAt(j % key.length()) - 'a') + 26) % 26 + base); 
+                j++;
+            } 
+            result.append(ch); 
+        } 
+        return result.toString(); 
+    } 
+ 
+    public static void main(String[] args) { 
+        String text = "Hello World!"; 
+        String key = "key"; 
+ 
+        String encryptedText = encrypt(text, key); 
+        System.out.println("Encrypted Text: " + encryptedText); 
+ 
+        String decryptedText = decrypt(encryptedText, key); 
+        System.out.println("Decrypted Text: " + decryptedText); 
+    } 
+} 
+//ended.
 //XSSSUPPORT
 @RestController
 public class XSSController {
@@ -220,4 +297,41 @@ public final class Hashing {
     }
 }
 //ended
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
