@@ -297,6 +297,7 @@ public final class Hashing {
     }
 }
 //ended
+//Nmap –F –n –Pn 
 
 
 
